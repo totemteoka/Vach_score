@@ -1,6 +1,6 @@
 // Trạng thái người dùng, đa ngữ, icon, huy hiệu, hàng trận đấu, hộp thoại
 const STORE = 'vach-v1';
-const DEF = { lang: 'vi', theme: 'auto', fmt: 'dec', mk: 'w', oddsOn: innerWidth >= 700, sp: 'football', day: 0, flt: 'all', byTime: false, hide: [], fav: null, nt: { start: 1, goal: 1, card: 1, corner: 0, lineup: 1, end: 1 }, popup: 1, sound: 0, scope: 'fav', speed: 1, votes: {}, name: '', tab: {}, coll: [], notes: [], seen: 0 };
+const DEF = { lang: 'vi', theme: 'auto', fmt: 'dec', mk: 'w', oddsOn: innerWidth >= 700, sp: 'football', day: 0, flt: 'all', byTime: false, hide: [], fav: null, nt: { start: 1, goal: 1, card: 1, corner: 0, lineup: 1, end: 1 }, popup: 1, sound: 0, scope: 'fav', speed: 1, votes: {}, name: '', tab: {}, coll: [], notes: [], seen: 0, vid: 'v', coins: 300, unl: [], tf: [], ck: '', pin: '' };
 let S = { ...DEF }; try { S = { ...DEF, ...JSON.parse(localStorage.getItem(STORE) || '{}'), day: 0, tab: {} } } catch { }
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)) } catch { } };
 const L = (vi, en) => S.lang === 'vi' ? vi : en;
@@ -76,8 +76,9 @@ const empty = (t, h = '') => `<div class="empty">${surf(S.sp)}<b>${t}</b>${h ? `
 const card = (t, b, x = '', c = '') => `<section class="card ${c}">${t ? `<h2>${t}${x}</h2>` : ''}${b}</section>`;
 const form = (f, n = 5) => `<span class="form">${f.slice(-n).map(([k, id]) => `<a class="fb ${k}" href="#match-${id}">${FL(k)}</a>`).join('')}</span>`;
 const pname = p => `<a href="#player-${p.id}">${esc(p.n)}</a>`;
-const ava = (p, z = 36) => { const t = T[p.tid]; return `<span class="ava" style="width:${z}px;height:${z}px;background:${t.c1};color:${t.c2};font-size:${z * .42}px">${p.num}</span>` };
+const lum = c => { const v = hex(c).map(x => (x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2] }, inkOn = (bg, fg) => { const a = lum(bg), b = lum(fg); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05) >= 3 ? fg : a > .3 ? '#111' : '#fff' };
+const ava = (p, z = 36) => { const t = T[p.tid]; return `<span class="ava" style="width:${z}px;height:${z}px;background:${t.c1};color:${inkOn(t.c1, t.c2)};font-size:${z * .42}px">${p.num}</span>` };
 
 function openDlg(title, body, cls = '') { const d = $('#dlg'); d.className = cls; d.innerHTML = `<header><h2>${title}</h2><button class="ib" data-act="close" aria-label="${L('Đóng', 'Close')}">${ic('x')}</button></header><div class="db">${body}</div>`; if (!d.open) d.showModal() }
 let AC; function beep(n = 2) { if (!S.sound) return; try { AC ||= new AudioContext(); for (let i = 0; i < n; i++) { const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + i * .16; o.frequency.value = 660 + i * 220; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .15); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .16) } } catch { } }
-function toast(h, href = '', cls = '') { const b = $('#toasts'), a = document.createElement(href ? 'a' : 'div'); a.className = 'toast ' + cls; if (href) a.href = href; a.innerHTML = h; b.append(a); while (b.children.length > 3) b.firstChild.remove(); setTimeout(() => a.remove(), 5200) }
+function toast(h, href = '', cls = '') { const b = $('#toasts'), a = document.createElement(href ? 'a' : 'div'); a.className = 'toast ' + cls; if (href) a.href = href; a.innerHTML = h; b.append(a); while (b.children.length > (innerWidth < 700 ? 1 : 3)) b.firstChild.remove(); setTimeout(() => a.remove(), 5200) }

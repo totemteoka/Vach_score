@@ -6,7 +6,7 @@ function render(keep) {
   const v = PG[n.p](n.id), sp = v.sp || S.sp, ts = keep ? $$('.band .scroll').map(x => x.scrollLeft) : [];
   document.documentElement.style.setProperty('--sp', SP[sp].c); document.documentElement.lang = S.lang; document.documentElement.style.colorScheme = S.theme === 'auto' ? '' : S.theme;
   header(n.p); $('#view').innerHTML = band(v.band, sp, 'b-' + n.p) + `<main class="wrap p-${n.p}">${v.body}</main>`; $$('.band .scroll').forEach((x, i) => { if (ts[i]) x.scrollLeft = ts[i] }); v.after?.();
-  if (nw) scrollTo(0, SCR.back ? SCR[n.p + n.id] || 0 : 0); else scrollTo(0, y); SCR.back = false; LASTY = scrollY;
+  if (nw) scrollTo(0, SCR.back ? SCR[n.p + n.id] || 0 : 0); else scrollTo(0, y); SCR.back = false; LASTY = scrollY; pinH();
   $('#ftx').textContent = L('Bản demo. Tỉ số, cầu thủ, tỉ lệ và tin tức đều là dữ liệu giả lập, không phải kết quả thật.', 'Demo build. Scores, players, odds and news are simulated, not real results.'); save();
 }
 let LASTY = 0; addEventListener('scroll', () => { LASTY = scrollY }, { passive: true });
@@ -48,13 +48,13 @@ function tick() {
     const was = m.st; let ev = []; for (let i = 0; i < S.speed; i++) ev.push(...tickMatch(m)); if (m.st !== was) st = true;
     if (m.st === 'ns' && m.sp === 'football' && m.t - Date.now() < 36e5 && !LUP.has(m.id)) { LUP.add(m.id); if (TK > 1) ev.push({ k: 'lineup' }) }
     if (was === 'ns' && m.st === 'ns') { ev.forEach(e => notify(m, e)); continue }
-    ev.forEach(e => notify(m, e)); const g = ev.find(e => e.n || e.k === 'pt'), big = ev.find(e => e.k === 'goal' || e.set);
+    ev.forEach(e => notify(m, e)); vidEv(m, ev); const g = ev.find(e => e.n || e.k === 'pt'), big = ev.find(e => e.k === 'goal' || e.set);
     $$(`[data-live="${m.id}"]`).forEach(x => { setH(x, x.dataset.r === 'big' ? bigS(m) : rowIn(m, JSON.parse(x.dataset.o || '{}'))); if (big || (g?.n && m.sp !== 'basketball')) { x.classList.remove('flash'); void x.offsetWidth; x.classList.add('flash') } });
     trk(m, g || ev.find(e => e.s !== undefined)); if (R.p === 'match' && R.id === m.id) { updMatch(m); if (big) pushChat(m, chatLine(m, big)); else if (Math.random() < .22) pushChat(m, chatLine(m)) }
   }
-  if (R.p === 'matches') { setH($('#hots'), hotCards()); if (st) { drawList(); setH($('#right'), sideR()) } } else if (st && ['favs', 'match'].includes(R.p) && !document.activeElement?.matches('input,textarea')) { if (R.p === 'favs' || (M[R.id]?.st !== R.st)) render(1) } R.st = M[R.id]?.st;
+  if (R.p === 'matches') { setH($('#hots'), hotCards()); if (st) { drawList(); setH($('#right'), sideR()) } } else if (st && ['favs', 'match'].includes(R.p) && !document.activeElement?.matches('input,textarea')) { if (R.p === 'favs' || (M[R.id]?.st !== R.st)) render(1) } R.st = M[R.id]?.st; pinH();
 }
 // ghi thông báo ban đầu từ các bàn thắng đã có của trận đang theo dõi
 if (!S.notes.length) { ALL.filter(m => live(m) && follows(m) && m.sp === 'football').forEach(m => { let h = 0, a = 0; evs(m).filter(e => e.k === 'goal').forEach(e => { e.s ? a++ : h++; S.notes.push({ k: 'goal', m: m.id, t: Date.now() - (cur(m) - e.t) * 6e4, h: `<b>${L('Bàn thắng', 'Goal')}: ${esc(tn(e.s ? m.a : m.h))}</b> ${Math.floor(e.t) + 1}'<br>${esc(tn(m.h))} <b>${h}-${a}</b> ${esc(tn(m.a))}` }) }) }); S.notes.sort((a, b) => a.t - b.t) }
-render(); R.st = M[R.id]?.st; tick(); setInterval(tick, 2000);
+addEventListener('DOMContentLoaded', () => { render(); R.st = M[R.id]?.st; tick(); setInterval(tick, 2000) });
 let RW = innerWidth >= 1080; addEventListener('resize', () => { const w = innerWidth >= 1080; if (w !== RW) { RW = w; if (R.p === 'match') render(1) } });
