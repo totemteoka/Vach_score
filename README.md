@@ -27,6 +27,8 @@ rồi vào http://localhost:5177. Không cần cài thư viện hay build.
 
 ## App Android
 
+**[Tải Vach-1.0.apk](https://github.com/totemteoka/Vach_score/raw/main/apk/Vach-1.0.apk)**
+
 Thư mục `android/` bọc bản web thành app (`com.tammi.vach.score`, Android 7.0 trở lên). App không có thư viện native nên một APK chạy trên mọi kiến trúc: arm64-v8a, armeabi-v7a, x86, x86_64.
 
 ```
