@@ -6,7 +6,7 @@ function render(keep) {
   const v = PG[n.p](n.id), sp = v.sp || S.sp, ts = keep ? $$('.band .scroll').map(x => x.scrollLeft) : [];
   document.documentElement.style.setProperty('--sp', SP[sp].c); document.documentElement.lang = S.lang; document.documentElement.style.colorScheme = S.theme === 'auto' ? '' : S.theme;
   header(n.p); $('#view').innerHTML = band(v.band, sp, 'b-' + n.p) + `<main class="wrap p-${n.p}">${v.body}</main>`; $$('.band .scroll').forEach((x, i) => { if (ts[i]) x.scrollLeft = ts[i] }); v.after?.();
-  if (nw) scrollTo(0, SCR.back ? SCR[n.p + n.id] || 0 : 0); else scrollTo(0, y); SCR.back = false; LASTY = scrollY; pinH(); window.VachApp && setTimeout(appBar, 350);
+  if (nw) scrollTo(0, SCR.back ? SCR[n.p + n.id] || 0 : 0); else scrollTo(0, y); SCR.back = false; LASTY = scrollY; pinH(); adH(); window.VachApp && setTimeout(appBar, 350);
   $('#ftx').textContent = L('Bản demo. Tỉ số, cầu thủ, tỉ lệ và tin tức đều là dữ liệu giả lập, không phải kết quả thật.', 'Demo build. Scores, players, odds and news are simulated, not real results.'); save();
 }
 // Trong app Android: thanh trạng thái đổi màu theo môn
