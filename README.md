@@ -2,6 +2,10 @@
 
 Demo web app tỉ số thể thao trực tiếp, 11 môn, responsive. Toàn bộ tỉ số, cầu thủ, tỉ lệ và tin tức là dữ liệu giả lập.
 
+- [Mở demo](https://totemteoka.github.io/Vach_score/)
+- [Hướng dẫn sử dụng](https://totemteoka.github.io/Vach_score/huong-dan/)
+- [Tải APK Android](https://github.com/totemteoka/Vach_score/raw/main/apk/Vach-1.0.apk)
+
 ## Chạy
 
 Mở thẳng `index.html`, hoặc:

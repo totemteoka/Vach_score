@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng dẫn sử dụng Vạch</title>
+<meta name="description" content="Các tính năng của Vạch và cách dùng: xem tỉ số, video mô phỏng, dự đoán, ghim tỉ số, cài app Android.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--g:light-dark(#1d6b3a,#7fcf9b);--bg:light-dark(#f3f4f0,#111411);--c:light-dark(#fff,#1b1f1b);--t:light-dark(#161a16,#eceeea);--m:light-dark(#555d55,#a9b1a9);--l:light-dark(#dcdfd8,#30362f)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--t);font:17px/1.65 Archivo,system-ui,sans-serif}
+a{color:var(--g)}a:focus-visible{outline:3px solid #ffd21f;outline-offset:2px}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+header{background:#1d6b3a;color:#fff;padding:44px 0 48px}
+header .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px}header .logo svg{width:26px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:28px 0 14px;font-stretch:80%;text-wrap:balance}
+header p{max-width:56ch;margin:0 0 24px}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;margin:0 8px 8px 0;background:#ffd21f;color:#161a16}.b.s{background:none;color:#fff;border:2px solid #ffffff8c}
+nav{position:sticky;top:0;z-index:2;background:var(--c);border-bottom:1px solid var(--l)}
+nav div{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}
+nav a{flex:none;min-height:48px;display:flex;align-items:center;padding:0 12px;text-decoration:none;font-weight:600;font-size:15px;color:var(--t)}
+section{padding:52px 0;border-bottom:1px solid var(--l)}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.2;margin:0 0 12px;font-stretch:85%;text-wrap:balance}h3{font-size:19px;margin:26px 0 6px}
+p,li{max-width:66ch}ol,ul{padding-left:22px;margin:8px 0}li{margin:6px 0}
+.r{display:grid;gap:32px}
+.r figure{margin:0;max-width:280px;justify-self:center}.r img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--l)}
+figcaption{font-size:14px;color:var(--m);margin-top:8px;text-align:center}
+@media(min-width:800px){.r{grid-template-columns:1fr 280px;gap:56px;align-items:start}}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--l);vertical-align:top}th{color:var(--m);font-size:14px}td:first-child{font-weight:700;min-width:118px}
+.n{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:14px 18px;margin:18px 0 0;max-width:70ch}
+footer{padding:32px 0 48px;color:var(--m);font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 2v28" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="16" r="8" fill="#ffd21f"/></svg>Vạch</div>
+<h1>Hướng dẫn sử dụng Vạch</h1>
+<p>Vạch là app xem tỉ số trực tiếp của 11 môn, có video mô phỏng trận đấu. Đây là bản demo: đội có thể quen tên, nhưng tỉ số, cầu thủ, tỉ lệ và tin tức đều là dữ liệu giả lập.</p>
+<a class="b" href="../">Mở bản web</a><a class="b s" href="../apk/Vach-1.0.apk">Tải APK Android</a>
+</div></header>
+<nav aria-label="Mục lục"><div class="w">
+<a href="#bat-dau">Cài đặt app</a><a href="#tran">Tìm trận</a><a href="#video">Video mô phỏng</a><a href="#chi-tiet">Trang trận</a><a href="#du-doan">Dự đoán</a><a href="#giai">Giải đấu</a><a href="#theo-doi">Theo dõi</a><a href="#cai-dat">Tùy chỉnh</a><a href="#hoi-dap">Hỏi đáp</a>
+</div></nav>
+<main class="w">
+
+<section id="bat-dau"><h2>Bắt đầu</h2>
+<p>Không cần đăng ký hay đăng nhập. Có hai cách dùng, tính năng như nhau.</p>
+<h3>Trên trình duyệt</h3><p>Mở <a href="../">bản web</a> bằng điện thoại, máy tính bảng hoặc máy tính. Giao diện tự co theo màn hình.</p>
+<h3>Trên điện thoại Android</h3>
+<ol><li>Tải file <a href="../apk/Vach-1.0.apk">Vach-1.0.apk</a> (0,8 MB). Máy cần Android 7.0 trở lên.</li>
+<li>Mở file vừa tải. Nếu máy hỏi, cho phép trình duyệt hoặc trình quản lý file cài ứng dụng từ nguồn này.</li>
+<li>Bấm Cài đặt, rồi mở app Vạch có icon bóng vàng cạnh vạch trắng.</li></ol>
+<p>Trên BlueStacks, kéo file APK vào cửa sổ BlueStacks là được. App chưa có bản iPhone, bạn dùng bản web trên iPhone.</p>
+</section>
+
+<section id="tran"><div class="r"><div><h2>Tìm trận muốn xem</h2>
+<p>Mục <b>Trận đấu</b> là màn hình đầu tiên. Tỉ số tự cập nhật, không cần tải lại trang.</p>
+<ol><li>Chọn môn ở hàng trên cùng. Số bên cạnh là số trận đang đá.</li>
+<li>Chọn ngày ở dải ngày, hoặc bấm biểu tượng lịch để tới ngày khác.</li>
+<li>Lọc theo <b>Tất cả</b>, <b>Trực tiếp</b>, <b>Kết thúc</b> hoặc <b>Sắp đấu</b>.</li>
+<li>Bấm vào một trận để mở trang chi tiết.</li></ol>
+<ul><li><b>Theo giờ</b>: xếp trận theo giờ đấu thay vì theo giải.</li>
+<li><b>Tỉ lệ</b>: hiện tỉ lệ ngay trong danh sách.</li>
+<li>Nút lọc bên phải: ẩn bớt những giải bạn không quan tâm.</li>
+<li>Kính lúp ở góc trên: tìm đội, giải hoặc cầu thủ.</li></ul></div>
+<figure><img src="tran-dau.webp" width="780" height="1560" alt="Danh sách trận đấu bóng đá hôm nay"><figcaption>Danh sách trận trong ngày</figcaption></figure></div></section>
+
+<section id="video"><div class="r"><div><h2>Xem video mô phỏng</h2>
+<p>Trận đang đá hoặc đã kết thúc đều có video mô phỏng ở đầu trang trận, đủ cả 11 môn. Khi bạn đổi tab hoặc cuộn trang trên điện thoại, video vẫn chạy.</p>
+<div class="t"><table><tr><th>Nút</th><th>Tác dụng</th></tr>
+<tr><td>Phát / dừng</td><td>Tạm dừng hoặc xem tiếp.</td></tr>
+<tr><td>Các pha chính</td><td>Xem lại bàn thắng, thẻ đỏ và những pha đáng chú ý. Bấm lần nữa để về trực tiếp.</td></tr>
+<tr><td>Loa</td><td>Bật tiếng khán đài. Mặc định đang tắt.</td></tr>
+<tr><td>Kính lúp</td><td>Quay cận cảnh.</td></tr>
+<tr><td>Phóng to</td><td>Xem toàn màn hình. App Android tự xoay ngang, bấm Back để thoát.</td></tr></table></div>
+<p>Muốn xem gọn hơn thì chọn <b>Theo dõi bóng</b> ngay trên video. Bạn sẽ thấy vị trí bóng, đường chuyền và đội đang tấn công.</p></div>
+<div class="r" style="grid-template-columns:1fr"><figure><img src="video.webp" width="780" height="1560" loading="lazy" alt="Video mô phỏng một trận bóng đá"><figcaption>Video mô phỏng</figcaption></figure>
+<figure><img src="theo-doi-bong.webp" width="780" height="1560" loading="lazy" alt="Sân theo dõi bóng với đường chuyền"><figcaption>Theo dõi bóng</figcaption></figure></div></div></section>
+
+<section id="chi-tiet"><div class="r"><div><h2>Trong trang trận có gì</h2>
+<p>Vuốt ngang hàng tab để xem hết. Một vài tab thay đổi theo môn.</p>
+<div class="t"><table><tr><th>Tab</th><th>Nội dung</th></tr>
+<tr><td>Tổng quan</td><td>Thế trận, xác suất thắng lúc này, thống kê nhanh, diễn biến chính.</td></tr>
+<tr><td>Diễn biến</td><td>Tường thuật từng phút: bàn thắng, thẻ, thay người.</td></tr>
+<tr><td>Đội hình</td><td>Sơ đồ ra sân và điểm từng cầu thủ. Bấm vào cầu thủ để xem hồ sơ.</td></tr>
+<tr><td>Thống kê</td><td>So sánh hai đội về các chỉ số của môn đó.</td></tr>
+<tr><td>Tỉ lệ</td><td>Tỉ lệ thắng thua, kèo chấp, tài xỉu của các nhà cái giả lập.</td></tr>
+<tr><td>Đối đầu</td><td>Lịch sử gặp nhau, phong độ và xu hướng 10 trận gần nhất.</td></tr>
+<tr><td>Xếp hạng</td><td>Bảng điểm, hoặc nhánh đấu với giải loại trực tiếp.</td></tr>
+<tr><td>Dự đoán</td><td>Phân tích trận, ý kiến chuyên gia và bình chọn đội thắng.</td></tr>
+<tr><td>Chat</td><td>Phòng chat mô phỏng. Tin nhắn chỉ hiện trên máy bạn.</td></tr></table></div></div>
+<figure><img src="doi-hinh.webp" width="780" height="1560" loading="lazy" alt="Sơ đồ đội hình với điểm từng cầu thủ"><figcaption>Đội hình và điểm cầu thủ</figcaption></figure></div></section>
+
+<section id="du-doan"><div class="r"><div><h2>Dự đoán và chuyên gia</h2>
+<p>Trên điện thoại, vào <b>Thêm</b> rồi chọn <b>Dự đoán</b>. Trên máy tính, bấm <b>Dự đoán</b> ở thanh trên cùng.</p>
+<ul><li><b>Chuyên gia</b>: xếp theo chuỗi thắng hoặc tỉ lệ đúng. Bấm vào tên để xem lịch sử và theo dõi.</li>
+<li><b>AI chọn</b>: các trận có dự đoán của mô hình giả lập.</li>
+<li><b>Kèo giảm</b>: những cửa có tỉ lệ giảm mạnh nhất từ lúc mở.</li>
+<li><b>Đã có kết quả</b>: xem các dự đoán trước đúng hay sai.</li>
+<li><b>Của tôi</b>: những trận bạn đã bình chọn.</li></ul>
+<h3>Mở dự đoán bị khóa</h3>
+<ol><li>Bạn có sẵn 300 xu ảo.</li><li>Bấm <b>Điểm danh</b> mỗi ngày để nhận thêm 100 xu.</li><li>Bấm <b>Mở</b> ở dự đoán đang khóa. Số xu cần dùng ghi ngay trên nút.</li></ol>
+<p class="n">Xu ảo không mua được bằng tiền và không đổi ra tiền. Vạch không nhận cược.</p></div>
+<div class="r" style="grid-template-columns:1fr"><figure><img src="chuyen-gia.webp" width="780" height="1560" loading="lazy" alt="Danh sách chuyên gia và dự đoán"><figcaption>Chuyên gia</figcaption></figure>
+<figure><img src="keo-giam.webp" width="780" height="1560" loading="lazy" alt="Danh sách tỉ lệ giảm mạnh"><figcaption>Kèo giảm</figcaption></figure></div></div></section>
+
+<section id="giai"><div class="r"><div><h2>Giải đấu, đội và cầu thủ</h2>
+<ol><li>Mở <b>Giải đấu</b>, chọn môn rồi chọn giải, hoặc gõ tên vào ô tìm.</li>
+<li>Tab <b>Tổng quan</b> cho biết tiến độ mùa giải, trận tâm điểm, người dẫn đầu và đội hình tiêu biểu vòng.</li>
+<li>Các tab còn lại có xếp hạng, lịch đấu, kết quả và thống kê.</li></ol>
+<p>Bấm vào tên đội để xem lịch, phong độ và danh sách cầu thủ. Bấm vào cầu thủ để xem số liệu mùa này và kỹ năng.</p>
+<p>Mục <b>Tin tức</b> có bài viết và chuyển nhượng. Mục <b>Xếp hạng</b> có bảng đội tuyển, câu lạc bộ và vận động viên.</p></div>
+<figure><img src="giai-dau.webp" width="780" height="1560" loading="lazy" alt="Trang tổng quan của một giải đấu"><figcaption>Tổng quan giải</figcaption></figure></div></section>
+
+<section id="theo-doi"><div class="r"><div><h2>Theo dõi và ghim tỉ số</h2>
+<h3>Theo dõi</h3><p>Bấm ngôi sao cạnh trận, giải hoặc đội. Tất cả nằm trong mục <b>Yêu thích</b>.</p>
+<h3>Nhận thông báo</h3><p>Khi trận bạn theo dõi có bàn thắng hay thẻ phạt, một ô nhỏ hiện lên kèm âm thanh nếu bạn bật. Bấm chuông ở góc trên để xem lại. Thông báo chỉ hiện khi bạn đang mở app.</p>
+<h3>Ghim tỉ số</h3><ol><li>Mở trang trận, bấm nút ghim cạnh nút chia sẻ.</li><li>Tỉ số nổi ở cuối màn hình khi bạn sang trang khác. Bấm vào để quay lại trận.</li><li>Bấm dấu X để bỏ ghim.</li></ol></div>
+<figure><img src="ghim.webp" width="780" height="1560" loading="lazy" alt="Thanh tỉ số ghim ở cuối màn hình"><figcaption>Tỉ số đã ghim</figcaption></figure></div></section>
+
+<section id="cai-dat"><div class="r"><div><h2>Tùy chỉnh</h2>
+<p>Vào <b>Thêm</b> trên điện thoại, hoặc bấm biểu tượng người ở góc trên.</p>
+<ul><li><b>Ngôn ngữ</b>: tiếng Việt hoặc tiếng Anh.</li><li><b>Giao diện</b>: sáng, tối hoặc tự động theo máy.</li><li><b>Kiểu tỉ lệ</b>: thập phân, HK, Malay hoặc US.</li>
+<li><b>Tốc độ mô phỏng</b>: 1x, 3x hoặc 8x. Chọn 8x khi muốn trình diễn nhanh cho người khác xem.</li>
+<li><b>Thông báo</b>: chọn loại sự kiện muốn nhận, cho trận đang theo dõi hoặc mọi trận.</li><li><b>Tên hiển thị</b>: tên của bạn trong phòng chat.</li></ul></div>
+<figure><img src="cai-dat.webp" width="780" height="1560" loading="lazy" alt="Màn hình cài đặt"><figcaption>Cài đặt hiển thị</figcaption></figure></div></section>
+
+<section id="hoi-dap"><h2>Hỏi đáp</h2>
+<h3>Số liệu có thật không?</h3><p>Không. Mọi kết quả đều do app tự tạo để demo, đừng dùng để tham khảo cho trận thật.</p>
+<h3>Có phải video quay thật không?</h3><p>Không. Đó là hình vẽ mô phỏng theo diễn biến của trận giả lập.</p>
+<h3>Đổi máy có giữ được mục yêu thích không?</h3><p>Không. Yêu thích, xu ảo và cài đặt được lưu trên máy bạn đang dùng. Bản web và app Android cũng lưu riêng.</p>
+<h3>Mất mạng có dùng được không?</h3><p>App Android vẫn chạy khi mất mạng, chỉ khác phông chữ. Bản web cần mạng để mở.</p>
+<h3>Sao trận này chưa có video?</h3><p>Trận chưa bắt đầu thì chưa có video. Chọn bộ lọc <b>Trực tiếp</b> để tìm trận đang đá.</p>
+</section>
+</main>
+<footer><div class="w">Vạch 1.0, bản demo với dữ liệu giả lập. <a href="https://github.com/totemteoka/Vach_score">Mã nguồn trên GitHub</a></div></footer>
+</body></html>
