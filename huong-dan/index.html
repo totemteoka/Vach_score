@@ -20,6 +20,7 @@ header p{max-width:56ch;margin:0 0 24px}
 .b{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;margin:0 8px 8px 0;background:#ffd21f;color:#161a16}.b.s{background:none;color:#fff;border:2px solid #ffffff8c}
 nav{position:sticky;top:0;z-index:2;background:var(--c);border-bottom:1px solid var(--l)}
 nav div{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}
+@media(min-width:1080px){nav .w{max-width:1160px;justify-content:space-between;padding:0 8px}nav div{gap:0}}
 nav a{flex:none;min-height:48px;display:flex;align-items:center;padding:0 12px;text-decoration:none;font-weight:600;font-size:15px;color:var(--t)}
 section{padding:52px 0;border-bottom:1px solid var(--l)}
 h2{font-size:clamp(26px,4vw,34px);line-height:1.2;margin:0 0 12px;font-stretch:85%;text-wrap:balance}h3{font-size:19px;margin:26px 0 6px}
@@ -42,7 +43,7 @@ footer{padding:32px 0 48px;color:var(--m);font-size:15px}
 <a class="b" href="../">Mở bản web</a><a class="b s" href="../apk/Vach-1.0.apk">Tải APK Android</a>
 </div></header>
 <nav aria-label="Mục lục"><div class="w">
-<a href="#bat-dau">Cài đặt app</a><a href="#tran">Tìm trận</a><a href="#video">Video mô phỏng</a><a href="#chi-tiet">Trang trận</a><a href="#du-doan">Dự đoán</a><a href="#giai">Giải đấu</a><a href="#theo-doi">Theo dõi</a><a href="#cai-dat">Tùy chỉnh</a><a href="#lich-su">Lịch sử phát triển</a><a href="#hoi-dap">Hỏi đáp</a>
+<a href="#bat-dau">Cài đặt app</a><a href="#tran">Tìm trận</a><a href="#video">Video mô phỏng</a><a href="#chi-tiet">Trang trận</a><a href="#du-doan">Dự đoán</a><a href="#giai">Giải đấu</a><a href="#theo-doi">Theo dõi</a><a href="#cai-dat">Tùy chỉnh</a><a href="#cong-nghe">Công nghệ</a><a href="#lich-su">Lịch sử phát triển</a><a href="#hoi-dap">Hỏi đáp</a>
 </div></nav>
 <main class="w">
 
@@ -127,6 +128,29 @@ footer{padding:32px 0 48px;color:var(--m);font-size:15px}
 <li><b>Tốc độ mô phỏng</b>: 1x, 3x hoặc 8x. Chọn 8x khi muốn trình diễn nhanh cho người khác xem.</li>
 <li><b>Thông báo</b>: chọn loại sự kiện muốn nhận, cho trận đang theo dõi hoặc mọi trận.</li><li><b>Tên hiển thị</b>: tên của bạn trong phòng chat.</li></ul></div>
 <figure><img src="cai-dat.webp" width="780" height="1560" loading="lazy" alt="Màn hình cài đặt"><figcaption>Cài đặt hiển thị</figcaption></figure></div></section>
+
+<section id="cong-nghe"><h2>Công nghệ sử dụng</h2>
+<p>Bản web và app Android dùng chung một bộ giao diện. Sửa bản web rồi build lại là app có thay đổi tương ứng.</p>
+<h3>Frontend web</h3>
+<div class="t"><table><tr><th>Phần</th><th>Công nghệ</th></tr>
+<tr><td>Ngôn ngữ</td><td>HTML, CSS và JavaScript thuần. Không dùng framework, không cần bước build.</td></tr>
+<tr><td>Giao diện</td><td>CSS responsive cho điện thoại, máy tính bảng và máy tính, có chế độ sáng và tối. Phông chữ Archivo từ Google Fonts.</td></tr>
+<tr><td>Video mô phỏng</td><td>Canvas 2D để vẽ sân và cầu thủ, Web Audio để tạo tiếng khán đài.</td></tr>
+<tr><td>Chuyển trang</td><td>Một trang duy nhất, đổi màn hình theo địa chỉ sau dấu #.</td></tr>
+<tr><td>Lưu dữ liệu</td><td>localStorage của trình duyệt: yêu thích, xu ảo, cài đặt.</td></tr>
+<tr><td>Nơi chạy</td><td>GitHub Pages.</td></tr></table></div>
+<h3>Frontend app Android</h3>
+<div class="t"><table><tr><th>Phần</th><th>Công nghệ</th></tr>
+<tr><td>Ngôn ngữ</td><td>Java 17.</td></tr>
+<tr><td>Cách hiển thị</td><td>Android WebView chạy bộ giao diện web được đóng gói sẵn trong app.</td></tr>
+<tr><td>Phần riêng của app</td><td>Đổi màu thanh trạng thái theo môn, xoay ngang khi phóng to video, xử lý nút Back.</td></tr>
+<tr><td>Công cụ build</td><td>Gradle 9.5, Android Gradle Plugin 9.1.</td></tr>
+<tr><td>Máy hỗ trợ</td><td>Android 7.0 trở lên, một APK cho cả arm64, armv7 và x86.</td></tr>
+<tr><td>Mã ứng dụng</td><td>com.tammi.vach.score</td></tr></table></div>
+<h3>Backend</h3>
+<p>Bản demo chưa có backend: không có máy chủ riêng, API hay cơ sở dữ liệu. Tỉ số và diễn biến trận do JavaScript tự tạo ngay trên máy người dùng.</p>
+<p>Khi dùng dữ liệu thật, cần thêm backend cho bốn việc: lấy dữ liệu trận từ nhà cung cấp, đẩy tỉ số trực tiếp, quản lý tài khoản và gửi thông báo.</p>
+</section>
 
 <section id="lich-su"><h2>Lịch sử phát triển</h2>
 <h3>Kinh nghiệm trước đây: AiScore</h3>
