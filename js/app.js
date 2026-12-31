@@ -6,9 +6,11 @@ function render(keep) {
   const v = PG[n.p](n.id), sp = v.sp || S.sp, ts = keep ? $$('.band .scroll').map(x => x.scrollLeft) : [];
   document.documentElement.style.setProperty('--sp', SP[sp].c); document.documentElement.lang = S.lang; document.documentElement.style.colorScheme = S.theme === 'auto' ? '' : S.theme;
   header(n.p); $('#view').innerHTML = band(v.band, sp, 'b-' + n.p) + `<main class="wrap p-${n.p}">${v.body}</main>`; $$('.band .scroll').forEach((x, i) => { if (ts[i]) x.scrollLeft = ts[i] }); v.after?.();
-  if (nw) scrollTo(0, SCR.back ? SCR[n.p + n.id] || 0 : 0); else scrollTo(0, y); SCR.back = false; LASTY = scrollY; pinH();
+  if (nw) scrollTo(0, SCR.back ? SCR[n.p + n.id] || 0 : 0); else scrollTo(0, y); SCR.back = false; LASTY = scrollY; pinH(); window.VachApp && setTimeout(appBar, 350);
   $('#ftx').textContent = L('Bản demo. Tỉ số, cầu thủ, tỉ lệ và tin tức đều là dữ liệu giả lập, không phải kết quả thật.', 'Demo build. Scores, players, odds and news are simulated, not real results.'); save();
 }
+// Trong app Android: thanh trạng thái đổi màu theo môn
+const appBar = () => { if (!window.VachApp) return; const x = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d'); x.fillStyle = getComputedStyle($('#top')).backgroundColor; x.fillRect(0, 0, 1, 1); const [r, g, b] = x.getImageData(0, 0, 1, 1).data; VachApp.bar(r, g, b) };
 let LASTY = 0; addEventListener('scroll', () => { LASTY = scrollY }, { passive: true });
 addEventListener('popstate', () => { SCR.back = !CLK; CLK = false }); addEventListener('hashchange', () => { const d = $('#dlg'); if (d.open) d.close(); render() }); let CLK = false;
 const setK = (k, v) => { v = v === 'true' ? true : v === 'false' ? false : v; if (k === 'speed') v = +v; if (k.startsWith('tab.')) S.tab[k.slice(4)] = v; else S[k] = v };

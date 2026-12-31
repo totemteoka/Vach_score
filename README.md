@@ -23,3 +23,15 @@ rồi vào http://localhost:5177. Không cần cài thư viện hay build.
 - `js/extra.js`: chuyên gia và xu ảo, kèo giảm, tổng quan giải, xu hướng, xác suất trực tiếp, tỉ số ghim
 - `js/app.js`: điều hướng, sự kiện, vòng lặp trực tiếp
 - `css/app.css`: giao diện
+
+
+## App Android
+
+Thư mục `android/` bọc bản web thành app (`com.tammi.vach.score`, Android 7.0 trở lên). App không có thư viện native nên một APK chạy trên mọi kiến trúc: arm64-v8a, armeabi-v7a, x86, x86_64.
+
+```
+cd android
+./gradlew assembleRelease
+```
+
+Cần JDK 17 và Android SDK 36. APK nằm ở `android/app/build/outputs/apk/release/`, đang ký bằng khóa debug: cài thử được, chưa đưa lên Play Store được.
